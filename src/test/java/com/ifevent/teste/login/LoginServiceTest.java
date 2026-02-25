@@ -65,4 +65,22 @@ public class LoginServiceTest {
         assertThrows(IllegalArgumentException.class,
                 () -> service.login(invalido));
     }
+
+        // TC_006
+    @Test
+    void naoDevePermitirEmailNull() {
+        Login invalido = new Login(null, "123456");
+
+        assertThrows(IllegalArgumentException.class,
+                () -> service.login(invalido));
+    }
+
+    // TC_007
+    @Test
+    void naoDevePermitirSenhaNull() {
+        Login invalido = new Login("usuario@ifpe.edu.br", null);
+
+        assertThrows(IllegalArgumentException.class,
+                () -> service.login(invalido));
+    }
 }

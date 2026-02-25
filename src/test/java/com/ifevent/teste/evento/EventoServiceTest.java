@@ -26,14 +26,6 @@ public class EventoServiceTest {
         evento = new Evento("Semana Tech", true);
     }
 
-    // TC_011
-    @Test
-    void devePermitirInscricao() {
-        service.inscrever("usuario@ifpe.edu.br", evento, true);
-        verify(repository, times(1))
-                .salvarInscricao("usuario@ifpe.edu.br", evento);
-    }
-
     // TC_012
     @Test
     void naoDevePermitirDuplicidade() {

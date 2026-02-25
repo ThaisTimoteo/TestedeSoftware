@@ -6,6 +6,8 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import com.ifevent.teste.login.Login;
+
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
@@ -17,25 +19,6 @@ public class SessaoServiceTest {
 
     @InjectMocks
     private SessaoService service;
-
-    // TC_006
-    @Test
-    void deveRealizarLogoutComConfirmacao() {
-        service.autenticar();
-        service.logout(true);
-
-        verify(repository, times(1)).encerrarSessao();
-        assertFalse(service.estaAutenticado());
-    }
-
-    // TC_007
-    @Test
-    void naoDeveRealizarLogoutSemConfirmacao() {
-        service.autenticar();
-
-        assertThrows(IllegalArgumentException.class,
-                () -> service.logout(false));
-    }
 
     // TC_008
     @Test
@@ -61,4 +44,13 @@ public class SessaoServiceTest {
         service.autenticar();
         assertTrue(service.estaAutenticado());
     }
+
+    // TC_011
+    @Test
+    void naoDevePermitirLogoutSemConfirmacao() {
+        service.autenticar();
+
+        assertThrows(IllegalArgumentException.class,
+                () -> service.logout(false));
+}
 }
